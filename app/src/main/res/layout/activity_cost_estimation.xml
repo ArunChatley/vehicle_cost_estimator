@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/md_grey_300"
+    tools:context=".costestimation.CostEstimationActivity">
+
+
+    <include
+        android:id="@+id/toolbar_common"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/toolbar_common"/>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        android:elevation="6dp"
+        android:layout_margin="4dp">
+
+        <AutoCompleteTextView
+            android:id="@+id/autocomplete_segment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/select_segment"
+            android:inputType="textAutoComplete"
+            android:maxLines="1"
+            android:maxLength="30"
+            android:textColorHint="@color/md_grey_600"
+            android:textColor="@color/md_black_1000"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"/>
+
+    </androidx.cardview.widget.CardView>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        android:elevation="6dp"
+        android:layout_margin="4dp">
+
+        <AutoCompleteTextView
+            android:id="@+id/autocomplete_model"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/select_model"
+            android:inputType="textAutoComplete"
+            android:maxLines="1"
+            android:maxLength="30"
+            android:textColorHint="@color/md_grey_600"
+            android:textColor="@color/md_black_1000"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"/>
+
+    </androidx.cardview.widget.CardView>
+
+
+    <Button
+        android:id="@+id/btn_calculate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="6dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="8dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="12dp"
+        android:background="@color/blue_app_color"
+        android:textColor="@color/md_white_1000"
+        android:text="@string/calculate" />
+
+</LinearLayout>
