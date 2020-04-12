@@ -18,7 +18,9 @@ public class CostEstimationActivity extends AppCompatActivity {
 
 
 
-    String[] language ={"C","C++","cobra","chopra","Cipher","Cova","Appple","Aril","April","Gauava","Java",".NET","iPhone","Android","ASP.NET","PHP"};
+    String[] language ={"C","C++","cobra","chopra","Cipher","Cova",
+                        "Appple","Aril","April","Gauava",
+                         "Java",".NET","iPhone","Android","ASP.NET","PHP"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
