@@ -13,9 +13,9 @@ public interface ApiInterface {
     Call<Brand> getBrand();
 
     @GET("/ts/brand/{brandId}/segments")
-    Call<Segment> getSegment(@Path("brandId") long SegmentId);
+    Call<Segment> getSegment(@Path("brandId") long brandId);
 
 
-    @GET("ts/brand/1/segment/{segmentId}/models")
-    Call<Model> getModel(@Path("segmentId") long ModelId);
+    @GET("ts/brand/{brandId}/segment/{segmentId}/models")
+    Call<Model> getModel(@Path("brandId") long brandId, @Path("segmentId") long segmentId);
 }

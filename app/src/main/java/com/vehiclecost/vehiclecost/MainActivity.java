@@ -197,7 +197,6 @@ public class MainActivity extends AppCompatActivity {
                 });
     }
 
-
     private void brandCall() {
         progressDialog.show();
         brandList.clear();
@@ -241,14 +240,14 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
-    private void modelCall(long segmentId) {
+    private void modelCall(long brandId,long segmentId) {
         progressDialog.show();
         modelArray.clear();
         modelArray.add(SELECT_MODEL);
         modelIdList.clear();
         modelIdList.add(Long.valueOf(0));
         ApiInterface apiInterface=ApiClient.getClient().create(ApiInterface.class);
-        Call<Model> call=apiInterface.getModel(segmentId);
+        Call<Model> call=apiInterface.getModel(brandId,segmentId);
         call.enqueue(new Callback<Model>() {
             @Override
             public void onResponse(Call<Model> call, Response<Model> response) {
@@ -281,7 +280,7 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
-    private void segmentCall(long brandId) {
+    private void segmentCall(final long brandId) {
         progressDialog.show();
         segmentList.clear();
         segmentId.clear();
@@ -306,7 +305,7 @@ public class MainActivity extends AppCompatActivity {
                     Toast.makeText(MainActivity.this, ConstantUtility.SERVER_ERROR, Toast.LENGTH_SHORT).show();
                 }
 
-                setSegmentSpinner(segmentList,segmentId);
+                setSegmentSpinner(segmentList,segmentId,brandId);
                 progressDialog.dismiss();
             }
 
@@ -345,7 +344,7 @@ public class MainActivity extends AppCompatActivity {
                     tvVehicleCost.setVisibility(View.INVISIBLE);
                     cardVehicleCost.setVisibility(View.INVISIBLE);
                     cardExpandableView.setVisibility(View.INVISIBLE);
-                    setSegmentSpinner(segmentList,vehicleCostList);
+                    setSegmentSpinner(segmentList,vehicleCostList,0);
                 }
             }
 
@@ -356,7 +355,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void setSegmentSpinner(List<String> arrayList, final List<Long> segmentIdList) {
+    private void setSegmentSpinner(List<String> arrayList, final List<Long> segmentIdList, final long brandID) {
         ArrayAdapter<String> adapterSegment = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, arrayList);
         spinnerSegment.setAdapter(adapterSegment);
         spinnerSegment.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -368,7 +367,7 @@ public class MainActivity extends AppCompatActivity {
                 if (position!=0){
                     Log.e("positionSegment ",position+"");
                     Log.e("segment_Id ",segmentIdList.get(position)+"");
-                    modelCall(segmentIdList.get(position));
+                    modelCall(brandID,segmentIdList.get(position));
                 } else {
 
                     modelArray.clear();
@@ -400,7 +399,6 @@ public class MainActivity extends AppCompatActivity {
 
                 Log.e("test costList ",costList.get(position)+"");
                 if (position!=0){
-//                    Toast.makeText(MainActivity.this, "position" +position, Toast.LENGTH_SHORT).show();
                     tvVehicleCost.setText("Vehicle cost\n\n"+"₹"+costList.get(position)+" /-");
                     Log.e("modelID ",modelIdList.get(position)+"");
                     Log.e("positionModel ",position+"");
@@ -408,7 +406,6 @@ public class MainActivity extends AppCompatActivity {
 
                 }
                 else {
-//                    Log.e("modelID2 ",modelIdList.get(position)+"");
                     tvVehicleCost.setVisibility(View.INVISIBLE);
                     cardVehicleCost.setVisibility(View.INVISIBLE);
                     cardExpandableView.setVisibility(View.INVISIBLE);
@@ -423,7 +420,5 @@ public class MainActivity extends AppCompatActivity {
             }
         });
     }
-
-
 
 }
