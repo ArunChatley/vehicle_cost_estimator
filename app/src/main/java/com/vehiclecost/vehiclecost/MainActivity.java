@@ -211,7 +211,7 @@ public class MainActivity extends AppCompatActivity {
         call.enqueue(new Callback<Brand>() {
             @Override
             public void onResponse(Call<Brand> call, Response<Brand> response) {
-                Log.e("rsBrand " ,response.body().getObj()+"");
+//                Log.e("rsBrand " ,response.body().getObj()+"");
                 if (response.body()!=null && response.body().getMessage().equals("Success")){
 
                     List<Obj> objList = response.body().getObj();
@@ -291,7 +291,6 @@ public class MainActivity extends AppCompatActivity {
         call.enqueue(new Callback<Segment>() {
             @Override
             public void onResponse(Call<Segment> call, Response<Segment> response) {
-                Log.e("rsSegment " ,response.body().getObj()+"");
                 
                 if (response.body()!=null && response.body().getMessage().equals("Success")){
                     List<Obj> objList = response.body().getObj();
