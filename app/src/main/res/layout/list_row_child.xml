@@ -13,7 +13,8 @@
         android:layout_height="wrap_content"
         android:textColor="@color/md_grey_600"
         android:paddingLeft="?android:attr/expandableListPreferredChildPaddingLeft"
-        android:textSize="12sp" />
+        android:textSize="12sp"
+        android:textStyle="bold"/>
 
 
     <TextView

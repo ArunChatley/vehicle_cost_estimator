@@ -52,22 +52,52 @@ public class ExpandableListViewAdapter extends BaseExpandableListAdapter {
         TextView textViewChild2 = convertView.findViewById(R.id.textViewChild2);
 
         Log.i("child text",childText.length()+"");
+
+
+
         if (childText.length()==0){
             textViewChild.setText(childText);
             textViewChild2.setText(childText);
         }
         else {
+
+
             String[] spilt1=childText.split(":");
 
-            String gapText = spilt1[0].replaceAll("\\d+", "")
+            if (spilt1.length>1){
+                String gapText = spilt1[0].replaceAll("\\d+", "")
+                        .replaceAll("(.)([A-Z])", "$1 $2");
+
+                String headingText=  convert(gapText);
+                Log.e("headingText",headingText);
+                textViewChild.setText(headingText);
+
+                if (spilt1[1].length()>=1){
+                    textViewChild2.setText(spilt1[1]);
+                }else {
+                    textViewChild2.setText("");
+                }
+            }
+            else{
+                String gapText = spilt1[0].replaceAll("\\d+", "")
+                        .replaceAll("(.)([A-Z])", "$1 $2");
+
+                String headingText=  convert(gapText);
+                Log.e("headingText",headingText);
+                textViewChild.setText(headingText);
+                textViewChild2.setText("");
+            }
+
+        /*    String gapText = spilt1[0].replaceAll("\\d+", "")
                     .replaceAll("(.)([A-Z])", "$1 $2");
+
 
             String headingText=  convert(gapText);
             Log.e("headingText",headingText);
 
             textViewChild.setText(headingText);
 
-            textViewChild2.setText(spilt1[1]);
+            textViewChild2.setText(spilt1[1]);*/
         }
 
       return convertView;
