@@ -2,7 +2,6 @@ package com.vehiclecost.vehiclecost;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
-
 import android.app.ProgressDialog;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -14,7 +13,6 @@ import android.widget.Button;
 import android.widget.ExpandableListView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.common.Priority;
 import com.androidnetworking.error.ANError;
@@ -30,15 +28,12 @@ import com.vehiclecost.vehiclecost.retrofit_clients.ApiInterface;
 import com.vehiclecost.vehiclecost.utilities.CommonUtility;
 import com.vehiclecost.vehiclecost.utilities.ConfigUtility;
 import com.vehiclecost.vehiclecost.utilities.ConstantUtility;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -104,7 +99,10 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+
+
     }
+
 
     private void initViews() {
         spinnerbrand =findViewById(R.id.spinner_brand);
