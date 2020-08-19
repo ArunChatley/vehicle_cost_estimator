@@ -401,6 +401,7 @@ public class MainActivity extends AppCompatActivity {
                     Log.e("positionModel ",position+"");
                     getData(modelIdList.get(position));
 
+
                 }
                 else {
                     tvVehicleCost.setVisibility(View.INVISIBLE);
