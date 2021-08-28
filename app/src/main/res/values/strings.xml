@@ -1,9 +1,9 @@
 <resources>
 <!--    <string name="app_name">Vehicle Cost Estimator</string>-->
-    <string name="app_name">Metro World</string>
+    <string name="app_name">ILCV - Delhi and Haryana</string>
     <string name="select_segment">Select Segment</string>
     <string name="select_model">Select Model</string>
-    <string name="cost_estimate">Vehicle Cost Estimation</string>
+    <string name="cost_estimate">ILCV Cost Estimation</string>
     <string name="calculate">Calculate</string>
 
 
