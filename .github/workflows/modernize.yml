@@ -1,6 +1,9 @@
 name: Modernize unzip
 on:
   workflow_dispatch:
+  push:
+    branches: [modernize-kotlin-compose]
+    paths: ['.github/workflows/modernize.yml']
 permissions:
   contents: write
 jobs:
