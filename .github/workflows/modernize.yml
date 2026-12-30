@@ -1,0 +1,22 @@
+name: Modernize unzip
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  modernize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: modernize-kotlin-compose
+      - name: Replace with modern project
+        run: |
+          git ls-files | grep -v '^vehicle-cost-estimator-modern.zip$' | grep -v '^\.github/workflows/modernize.yml$' | xargs -r git rm -r --quiet --ignore-unmatch --
+          unzip -o vehicle-cost-estimator-modern.zip
+          rm -f vehicle-cost-estimator-modern.zip .github/workflows/modernize.yml
+          git config user.name "Arun Kumar"
+          git config user.email "arunchatley@gmail.com"
+          git add -A
+          git commit -m "Modernize to Kotlin and Jetpack Compose"
+          git push origin HEAD:modernize-kotlin-compose
